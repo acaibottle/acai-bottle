@@ -409,6 +409,16 @@ Açaí cremoso e geladinho. Escolha até 4 complementos e deixe seu Açaí Bottl
     <h3>Monte seu Açaí</h3>
     <p>Escolha no mínimo 2 e no máximo 4 complementos.</p>
 
+    <div style="margin:12px 0; text-align:left;">
+      <strong>Deseja colher?</strong>
+      <label style="display:inline-flex; align-items:center; gap:6px; margin:8px 12px 8px 0;">
+        <input type="radio" name="colherAcai300" value="Sim"> Sim
+      </label>
+      <label style="display:inline-flex; align-items:center; gap:6px; margin:8px 0;">
+        <input type="radio" name="colherAcai300" value="Não"> Não
+      </label>
+    </div>
+
     <div class="lista-acompanhamentos">
       <label><input type="checkbox" value="Amendoim triturado" onchange="limitarNovoAcai(this)"> Amendoim triturado</label>
       <label><input type="checkbox" value="Banana" onchange="limitarNovoAcai(this)"> Banana</label>
@@ -728,6 +738,7 @@ Novo Horizonte – R$ 10
     <option value="4" data-bairro="Santo Antônio">Santo Antônio</option>
     <option value="4" data-bairro="Bugio">Bugio</option>
     <option value="4" data-bairro="Soledade">Soledade</option>
+    <option value="4" data-bairro="Lamarão">Lamarão</option>
 
     <option value="5" data-bairro="Bairro Industrial">Bairro Industrial</option>
     <option value="5" data-bairro="Porto Dantas">Porto Dantas</option>
@@ -958,12 +969,17 @@ function adicionarNovoAcaiFinal(botao) {
     }
 
     const complementos = Array.from(selecionados).map(item => item.value);
+    const colherSelecionada = document.querySelector('#modalNovoAcai input[name="colherAcai300"]:checked');
+    if (!colherSelecionada) {
+        alert("Informe se deseja colher: Sim ou Não.");
+        return;
+    }
     const preco = precoAtualAcai300();
 
     carrinho.push({
         nome: "Açaí " + tamanhoSelecionado.value + "ml",
         preco: preco,
-        detalhes: complementos.join(", ")
+        detalhes: complementos.join(", ") + " | Colher: " + colherSelecionada.value
     });
 
     totalProdutos += preco;
@@ -971,6 +987,7 @@ function adicionarNovoAcaiFinal(botao) {
     mostrarConfirmacao();
 
     selecionados.forEach(item => item.checked = false);
+    colherSelecionada.checked = false;
     fecharNovoAcai();
 }
 
